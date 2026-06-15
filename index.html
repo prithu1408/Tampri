@@ -1,0 +1,75 @@
+# Tampri
+<!DOCTYPE html>
+<html>
+<head>
+<title>For My Love ❤️</title>
+<style>
+body{
+    font-family: Arial, sans-serif;
+    background: linear-gradient(to bottom,#ffdde1,#ee9ca7);
+    text-align:center;
+    padding-top:80px;
+    color:#fff;
+}
+
+.box{
+    font-size:120px;
+    cursor:pointer;
+}
+
+.card{
+    display:none;
+    max-width:600px;
+    margin:auto;
+    font-size:24px;
+    padding:20px;
+}
+
+button{
+    padding:12px 25px;
+    font-size:18px;
+    border:none;
+    border-radius:20px;
+    cursor:pointer;
+}
+</style>
+</head>
+<body>
+
+<div id="gift">
+    <h2>A special gift for you ❤️</h2>
+    <div class="box" onclick="next()">🎁</div>
+    <p>Tap the gift</p>
+</div>
+
+<div class="card" id="card"></div>
+
+<script>
+const messages = [
+"Before you continue... I need to tell you something ❤️",
+"You are my favourite person, favourite smile and favourite notification 🥰",
+"Whenever you think I love you less, remember that I just struggle to express it sometimes 💕",
+"You mean more to me than words can explain ❤️",
+"I LOVE YOU ❤️<br><br>More than I can say.<br>More than I can show.<br>More than you think.<br><br>Forever Yours ❤️"
+];
+
+let step = 0;
+
+function next(){
+    document.getElementById("gift").style.display="none";
+    document.getElementById("card").style.display="block";
+
+    if(step < messages.length){
+        document.getElementById("card").innerHTML =
+        messages[step] +
+        "<br><br><button onclick='next()'>Continue ❤️</button>";
+        step++;
+    }else{
+        document.getElementById("card").innerHTML =
+        "❤️ Forever and Always ❤️";
+    }
+}
+</script>
+
+</body>
+</html>
